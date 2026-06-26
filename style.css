@@ -1,0 +1,949 @@
+/* --- CSS Design System & Variables --- */
+:root {
+  --font-family: 'Outfit', sans-serif;
+
+  /* Color Palette - Premium Dark Mode */
+  --bg-app: #060911;
+  --bg-card: #0f1424;
+  --bg-card-hover: #151c33;
+  --bg-panel: #0a0d17;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color-hover: rgba(255, 255, 255, 0.12);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+
+  /* Primary Accent & States */
+  --accent-color: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.25);
+  --success-color: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.2);
+
+  /* Category Colors (More Vibrant & Highly Legible HSL Palettes) */
+  --tier-foundation: hsl(35, 70%, 72%);
+  /* Warm Orange/Amber */
+  --tier-foundation-dark: hsl(35, 60%, 56%);
+  --tier-foundation-outline: hsla(35, 70%, 72%, 0.18);
+  --tier-foundation-glow: hsla(35, 70%, 72%, 0.35);
+  --tier-foundation-glow-bg: hsla(35, 70%, 72%, 0.06);
+
+  --tier-regulation: hsl(260, 64%, 76%);
+  /* Royal Lila/Amethyst */
+  --tier-regulation-dark: hsl(260, 52%, 60%);
+  --tier-regulation-outline: hsla(260, 64%, 76%, 0.18);
+  --tier-regulation-glow: hsla(260, 64%, 76%, 0.35);
+  --tier-regulation-glow-bg: hsla(260, 64%, 76%, 0.06);
+
+  --tier-structure: hsl(145, 60%, 70%);
+  /* Mint Emerald */
+  --tier-structure-dark: hsl(145, 50%, 54%);
+  --tier-structure-outline: hsla(145, 60%, 70%, 0.18);
+  --tier-structure-glow: hsla(145, 60%, 70%, 0.35);
+  --tier-structure-glow-bg: hsla(145, 60%, 70%, 0.06);
+
+  --tier-ai-layer: hsl(200, 68%, 73%);
+  /* Cyber Neural Blue */
+  --tier-ai-layer-dark: hsl(200, 55%, 57%);
+  --tier-ai-layer-outline: hsla(200, 68%, 73%, 0.18);
+  --tier-ai-layer-glow: hsla(200, 68%, 73%, 0.35);
+  --tier-ai-layer-glow-bg: hsla(200, 68%, 73%, 0.06);
+
+  --tier-operational: hsl(305, 62%, 75%);
+  /* Orchid Fuchsia Pink */
+  --tier-operational-dark: hsl(305, 50%, 59%);
+  --tier-operational-outline: hsla(305, 62%, 75%, 0.18);
+  --tier-operational-glow: hsla(305, 62%, 75%, 0.35);
+  --tier-operational-glow-bg: hsla(305, 62%, 75%, 0.06);
+
+  --tier-exclusions: hsl(355, 72%, 73%);
+  /* Warning Coral Red */
+  --tier-exclusions-dark: hsl(355, 58%, 57%);
+  --tier-exclusions-outline: hsla(355, 72%, 73%, 0.18);
+  --tier-exclusions-glow: hsla(355, 72%, 73%, 0.35);
+  --tier-exclusions-glow-bg: hsla(355, 72%, 73%, 0.06);
+
+  --tier-tooling: hsl(175, 60%, 65%);
+  /* Teal / Seafoam */
+  --tier-tooling-dark: hsl(175, 48%, 48%);
+  --tier-tooling-outline: hsla(175, 60%, 65%, 0.18);
+  --tier-tooling-glow: hsla(175, 60%, 65%, 0.35);
+  --tier-tooling-glow-bg: hsla(175, 60%, 65%, 0.06);
+
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+
+  --transition-fast: 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Scoped Container --- */
+.predev-app {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  overflow: hidden;
+}
+
+.predev-app *,
+.predev-app *::before,
+.predev-app *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Header --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+  /* Reduced padding */
+  margin-bottom: 8px;
+  /* Reduced margin */
+  flex-shrink: 0;
+}
+
+.predev-app h1 {
+  font-size: 1.3rem;
+  /* Slightly smaller h1 for space efficiency */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  /* Slightly smaller subtitle */
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* --- Buttons --- */
+.btn {
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  /* Compressed buttons further */
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-color-hover);
+}
+
+/* --- Grid (Horizontal Row Stack) --- */
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Compressed gaps between rows */
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.grid-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.grid-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.grid-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.grid-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Tier Row Wrapper */
+.tier-row-wrapper {
+  display: flex;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.1);
+  min-height: 68px;
+  /* Reduced min-height to match cards (60px + padding) */
+  flex-shrink: 0;
+  transition: border-color var(--transition-normal), min-height var(--transition-normal), height var(--transition-normal);
+}
+
+/* Color category outlines based on their themes */
+.tier-row-wrapper[data-tier="model_local"] {
+  border-color: var(--tier-ai-layer-outline);
+}
+
+.tier-row-wrapper[data-tier="model_cloud"] {
+  border-color: var(--tier-regulation-outline);
+}
+
+.tier-row-wrapper[data-tier="context"] {
+  border-color: var(--tier-foundation-outline);
+}
+
+.tier-row-wrapper[data-tier="tools"] {
+  border-color: var(--tier-structure-outline);
+}
+
+.tier-row-wrapper[data-tier="exclusions"] {
+  border-color: var(--tier-exclusions-outline);
+}
+
+.tier-row-wrapper[data-tier="tooling"] {
+  border-color: var(--tier-tooling-outline);
+}
+
+.tier-row-wrapper[data-tier="validation"] {
+  border-color: var(--tier-operational-outline);
+}
+
+.tier-row-wrapper:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.tier-row-wrapper[data-tier="model_local"]:hover {
+  border-color: var(--tier-ai-layer-glow);
+  box-shadow: 0 0 10px var(--tier-ai-layer-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="model_cloud"]:hover {
+  border-color: var(--tier-regulation-glow);
+  box-shadow: 0 0 10px var(--tier-regulation-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="context"]:hover {
+  border-color: var(--tier-foundation-glow);
+  box-shadow: 0 0 10px var(--tier-foundation-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="tools"]:hover {
+  border-color: var(--tier-structure-glow);
+  box-shadow: 0 0 10px var(--tier-structure-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="exclusions"]:hover {
+  border-color: var(--tier-exclusions-glow);
+  box-shadow: 0 0 10px var(--tier-exclusions-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="tooling"]:hover {
+  border-color: var(--tier-tooling-glow);
+  box-shadow: 0 0 10px var(--tier-tooling-glow-bg);
+}
+
+.tier-row-wrapper[data-tier="validation"]:hover {
+  border-color: var(--tier-operational-glow);
+  box-shadow: 0 0 10px var(--tier-operational-glow-bg);
+}
+
+/* Row Label Column (Left - Wide & Horizontal Text) */
+.tier-label-col {
+  width: 85px;
+  /* Increased from 36px to prevent vertical text overflow */
+  min-width: 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 4px;
+  /* Tighter padding */
+  text-align: center;
+  position: relative;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  user-select: none;
+  transition: padding var(--transition-normal), width var(--transition-normal), min-width var(--transition-normal);
+}
+
+.tier-label-title {
+  font-weight: 700;
+  font-size: 0.7rem;
+  /* Clean readable font size */
+  letter-spacing: 0.04em;
+  color: #05070a;
+  text-transform: uppercase;
+  writing-mode: horizontal-tb;
+  /* Horizontal to fit cleanly without height constraints */
+  transform: none;
+  white-space: normal;
+  line-height: 1.1;
+  opacity: 1;
+  transition: opacity var(--transition-normal), font-size var(--transition-normal), margin var(--transition-normal);
+}
+
+.tier-progress-badge {
+  font-size: 0.6rem;
+  /* Compressed progress badge font */
+  font-weight: 700;
+  color: #05070a;
+  opacity: 0.8;
+  margin-top: 4px;
+  writing-mode: horizontal-tb;
+  /* Horizontal */
+  transform: none;
+  transition: margin var(--transition-normal), font-size var(--transition-normal);
+}
+
+/* Items Column (Right) */
+.tier-items-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* Compressed gaps between cards */
+  padding: 4px 10px;
+  /* Heavily compressed row padding */
+  flex-grow: 1;
+  background-color: rgba(30, 41, 59, 0.03);
+  align-items: center;
+  transition: padding var(--transition-normal), height var(--transition-normal);
+}
+
+/* --- Collapsible Checklist Cards --- */
+/* --- Collapsible Checklist Cards --- */
+.checklist-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  /* Mathematically optimized width to prevent awkward wraps */
+  height: 76px;
+  /* Mathematically optimized height to fit 2 lines of title and 2 lines of description */
+  flex-shrink: 0;
+  transition: height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.checklist-card:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.checklist-card.completed {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.05);
+}
+
+/* Card Header */
+.card-header {
+  padding: 0;
+  /* Let title and description blocks stretch fully to card boundaries */
+  color: #05070a;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  height: 76px;
+  /* Fixed header height ensures the darker description area remains exactly the same size when collapsed or expanded */
+}
+
+/* Collapse Caret positioned at the bottom, centered */
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  margin-left: -2.5px;
+  transform: rotate(45deg);
+  /* Points down when collapsed */
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid #05070a;
+  border-bottom: 1.5px solid #05070a;
+  opacity: 0.65;
+  transition: transform var(--transition-normal);
+  z-index: 2;
+}
+
+.checklist-card.expanded .card-header::after {
+  transform: rotate(-135deg);
+  /* Points up when expanded */
+}
+
+.card-title-row {
+  display: flex;
+  align-items: flex-start;
+  /* Align checkmark and info button with first line of text */
+  width: 100%;
+  padding: 6px 20px 5px 8px;
+  /* Pad title row to stay clear of boundaries and caret */
+}
+
+.card-title-row h3 {
+  font-size: 0.78rem;
+  /* Slighly smaller font size to optimize horizontal fit */
+  font-weight: 700;
+  letter-spacing: -0.010em;
+  line-height: 1.15;
+  /* Tighten line-height for better multi-line text flow */
+  flex-grow: 1;
+}
+
+/* Tactile Circular Progress Container (Engraved Well) */
+.card-status-ring-container {
+  width: 16px;
+  /* Compact status ring size */
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  /* Optimized spacing */
+  margin-top: 1px;
+  /* Vertical alignment with the first line of the title */
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: rgba(5, 7, 10, 0.07);
+  box-shadow: inset 1px 1px 1.5px rgba(5, 7, 10, 0.25),
+    0.5px 0.5px 0px rgba(255, 255, 255, 0.08);
+  transition: all var(--transition-fast);
+}
+
+/* Raised Beveled Completed State Badge */
+.card-status-ring-container.completed {
+  background-color: var(--success-color);
+  color: #05070a;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: inset 1px 1px 0.5px rgba(255, 255, 255, 0.4),
+    inset -1px -1px 1px rgba(0, 0, 0, 0.3),
+    0 1.5px 3px rgba(0, 0, 0, 0.2);
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  /* Start progress from the top */
+}
+
+.progress-ring-bg {
+  stroke: rgba(5, 7, 10, 0.12);
+}
+
+.progress-ring-fill {
+  transition: stroke-dashoffset var(--transition-normal);
+}
+
+.right-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Tactile Beveled Info Pill */
+.info-btn {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1.2px solid rgba(5, 7, 10, 0.18);
+  color: #05070a;
+  border-radius: 12px;
+  padding: 1.5px 5px;
+  /* Compact pill padding */
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.54rem;
+  /* Balanced size for secondary action label */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  opacity: 0.85;
+  user-select: none;
+  margin-top: 0.5px;
+  /* Aligns with the top of the title text */
+
+  /* Bevel highlights and shadow */
+  box-shadow: inset 0.8px 0.8px 0.5px rgba(255, 255, 255, 0.18),
+    inset -0.8px -0.8px 0.5px rgba(0, 0, 0, 0.3),
+    0 1.5px 3px rgba(0, 0, 0, 0.2);
+}
+
+.info-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-0.5px);
+  box-shadow: inset 0.8px 0.8px 0.5px rgba(255, 255, 255, 0.22),
+    inset -0.8px -0.8px 0.5px rgba(0, 0, 0, 0.35),
+    0 2.5px 5px rgba(0, 0, 0, 0.28);
+}
+
+.info-btn:active {
+  transform: translateY(0.5px);
+  box-shadow: inset 1px 1px 1.5px rgba(0, 0, 0, 0.4),
+    0.5px 0.5px 0px rgba(255, 255, 255, 0.08);
+}
+
+.info-btn-text {
+  font-family: var(--font-family);
+  letter-spacing: 0.02em;
+}
+
+.card-description {
+  font-size: 0.62rem;
+  /* Optimized description font size */
+  line-height: 1.2;
+  font-weight: 500;
+  color: #05070a;
+  /* Keep description text solid black/charcoal for clear contrast */
+  background-color: rgba(0, 0, 0, 0.22);
+  /* Shaded darker background-on-background overlay */
+  border-top: 1px solid rgba(5, 7, 10, 0.22);
+  /* Dark blended separator line (not solid black) */
+  padding: 5px 8px 12px 8px;
+  /* Internal padding for block separation, extra bottom padding for caret */
+  margin-left: 0;
+  /* Align full-width block to the left edge */
+  overflow: hidden;
+  max-height: 50px;
+  /* Stretch to cover remaining card height */
+  flex-grow: 1;
+  /* Stretch vertically to match the card container */
+  transition: max-height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease-out,
+    padding-bottom 0.2s ease-out,
+    padding-top 0.2s ease-out;
+}
+
+/* --- Expand Card Height Animation --- */
+.checklist-card.expanded {
+  height: 200px;
+  /* Adjusted to fit 6 checklist items without scrollbars */
+}
+
+/* --- Collapse Explanations of Non-Expanded Cards --- */
+.grid-container.any-expanded .checklist-card:not(.expanded) {
+  height: 32px;
+  /* Heavily shrunk other cards height */
+}
+
+/* Global Subtitles Collapse: shrink unexpanded cards */
+.grid-container.subtitles-collapsed .checklist-card:not(.expanded) {
+  height: 32px;
+}
+
+/* Global Subtitles Collapse: shrink expanded cards (200px - 46px header reduction) */
+.grid-container.subtitles-collapsed .checklist-card.expanded {
+  height: 154px;
+}
+
+/* Shrink header for non-expanded cards in any-expanded mode, and ALL cards in subtitles-collapsed mode */
+.grid-container.any-expanded .checklist-card:not(.expanded) .card-header,
+.grid-container.subtitles-collapsed .checklist-card .card-header {
+  height: 30px;
+  padding-top: 4px;
+}
+
+/* Hide descriptions */
+.grid-container.any-expanded .checklist-card:not(.expanded) .card-description,
+.grid-container.subtitles-collapsed .checklist-card .card-description {
+  max-height: 0;
+  opacity: 0;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+/* Hide chevron for non-expanded cards when shrunk */
+.grid-container.any-expanded .checklist-card:not(.expanded) .card-header::after,
+.grid-container.subtitles-collapsed .checklist-card:not(.expanded) .card-header::after {
+  display: none;
+}
+
+/* Ensure chevron fits in the shrunk header of an expanded card by moving it to the right */
+.grid-container.subtitles-collapsed .checklist-card.expanded .card-header::after {
+  bottom: auto;
+  top: 11px;
+  right: 10px;
+  left: auto;
+  margin-left: 0;
+}
+
+/* --- Collapse Row Wrappers & Labels --- */
+.grid-container.any-expanded .tier-row-wrapper:not(.has-expanded),
+.grid-container.subtitles-collapsed .tier-row-wrapper:not(.has-expanded) {
+  min-height: 40px;
+  height: 40px;
+}
+
+/* For subtitles-collapsed, even if a row has an expanded card, we still want to reduce min-height so it doesn't force 68px minimum if the expanded card somehow shrinks, but flex will grow it anyway. */
+
+.grid-container.any-expanded .tier-row-wrapper:not(.has-expanded) .tier-items-col,
+.grid-container.subtitles-collapsed .tier-row-wrapper:not(.has-expanded) .tier-items-col {
+  padding: 3px 10px;
+}
+
+.grid-container.any-expanded .tier-row-wrapper:not(.has-expanded) .tier-label-col,
+.grid-container.subtitles-collapsed .tier-row-wrapper:not(.has-expanded) .tier-label-col {
+  padding: 3px 4px;
+}
+
+.grid-container.any-expanded .tier-row-wrapper:not(.has-expanded) .tier-label-title,
+.grid-container.subtitles-collapsed .tier-row-wrapper:not(.has-expanded) .tier-label-title {
+  font-size: 0.6rem;
+  /* Slightly smaller in collapsed state */
+  line-height: 1;
+}
+
+.grid-container.any-expanded .tier-row-wrapper:not(.has-expanded) .tier-progress-badge,
+.grid-container.subtitles-collapsed .tier-row-wrapper:not(.has-expanded) .tier-progress-badge {
+  margin-top: 2px;
+  font-size: 0.58rem;
+}
+
+
+
+/* Completed Row Left Header Glow */
+.tier-row-wrapper.tier-completed {
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+/* Row Progress Badge Completed State (Checkmark) */
+.tier-progress-badge.completed {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  background-color: var(--success-color);
+  color: #05070a;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Collapsible Card Body */
+.card-body {
+  max-height: 0;
+  overflow-y: auto;
+  opacity: 0;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: rgba(15, 23, 42, 0.2);
+  flex-grow: 1;
+  transition: max-height var(--transition-normal) ease-out,
+    padding var(--transition-normal) ease-out,
+    opacity var(--transition-normal) ease-out;
+}
+
+.card-body::-webkit-scrollbar {
+  width: 3px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+}
+
+.checklist-card.expanded .card-body {
+  max-height: 140px;
+  /* Fits exactly inside 200px expanded height */
+  padding: 6px 10px;
+  /* Tighter padding */
+  opacity: 1;
+}
+
+
+/* Checklist Items */
+.card-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.card-checkbox {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+  background-color: transparent;
+}
+
+.card-checkbox::after {
+  content: '';
+  width: 5px;
+  height: 3px;
+  border-left: 1.5px solid #05070a;
+  border-bottom: 1.5px solid #05070a;
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
+  display: none;
+}
+
+.card-checkbox:checked {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.card-checkbox:checked::after {
+  display: block;
+}
+
+.card-checkbox-label {
+  cursor: pointer;
+  line-height: 1.3;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.card-checklist-item.checked .card-checkbox-label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* --- Info Modal Popup --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(5, 7, 11, 0.75);
+  backdrop-filter: blur(14px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn var(--transition-fast);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  width: 90%;
+  max-width: 600px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: scaleIn var(--transition-fast);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#modal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-section h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.modal-section p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  background-color: var(--bg-card-hover);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color-hover);
+  transition: all var(--transition-fast);
+}
+
+.resource-link:hover {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.resource-link span {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .predev-app {
+    position: static;
+    height: auto;
+    overflow: auto;
+  }
+
+  .tier-row-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .tier-label-col {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .tier-label-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .tier-progress-badge {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-top: 4px;
+  }
+
+  .checklist-card {
+    width: 100%;
+  }
+
+  .checklist-card.expanded {
+    width: 100%;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
